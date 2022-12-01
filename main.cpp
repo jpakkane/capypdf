@@ -28,6 +28,7 @@ int main() {
 
     try {
         PdfGen gen("test.pdf", opts);
+        auto ctx = gen.new_page();
     } catch(const std::exception &e) {
         printf("%s\n", e.what());
         return 1;
