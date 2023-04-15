@@ -24,7 +24,7 @@ int main(int argc, char **argv) {
     PdfGenerationData opts;
 
     opts.mediabox.w = opts.mediabox.h = 200;
-    opts.title = "Form XObject test";
+    opts.title = "Acroform  test";
     opts.author = "Test Person";
     opts.output_colorspace = A4PDF_DEVICE_RGB;
     {
