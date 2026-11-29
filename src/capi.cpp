@@ -1813,7 +1813,7 @@ capy_color_set_cmyk(CapyPDF_Color *color, double c, double m, double y, double k
 
 CAPYPDF_PUBLIC CapyPDF_EC capy_color_set_icc(CapyPDF_Color *color,
                                              CapyPDF_IccColorSpaceId icc_id,
-                                             double *values,
+                                             const double *values,
                                              int32_t num_values) CAPYPDF_NOEXCEPT {
     API_BOUNDARY_START;
     ICCColor icc;
@@ -2293,7 +2293,7 @@ CAPYPDF_PUBLIC CapyPDF_EC capy_raster_image_destroy(CapyPDF_RasterImage *image) 
     API_BOUNDARY_END;
 }
 
-CAPYPDF_PUBLIC CapyPDF_EC capy_type2_function_new(double *domain,
+CAPYPDF_PUBLIC CapyPDF_EC capy_type2_function_new(const double *domain,
                                                   int32_t domain_size,
                                                   const CapyPDF_Color *c1,
                                                   const CapyPDF_Color *c2,
@@ -2313,13 +2313,13 @@ CAPYPDF_PUBLIC CapyPDF_EC capy_function_destroy(CapyPDF_Function *func) CAPYPDF_
     API_BOUNDARY_END;
 }
 
-CAPYPDF_PUBLIC CapyPDF_EC capy_type3_function_new(double *domain,
+CAPYPDF_PUBLIC CapyPDF_EC capy_type3_function_new(const double *domain,
                                                   int32_t domain_size,
                                                   CapyPDF_FunctionId *functions,
                                                   int32_t functions_size,
-                                                  double *bounds,
+                                                  const double *bounds,
                                                   int32_t bounds_size,
-                                                  double *encode,
+                                                  const double *encode,
                                                   int32_t encode_size,
                                                   CapyPDF_Function **out_ptr) CAPYPDF_NOEXCEPT {
     API_BOUNDARY_START;
@@ -2332,9 +2332,9 @@ CAPYPDF_PUBLIC CapyPDF_EC capy_type3_function_new(double *domain,
     API_BOUNDARY_END;
 }
 
-CAPYPDF_PUBLIC CapyPDF_EC capy_type4_function_new(double *domain,
+CAPYPDF_PUBLIC CapyPDF_EC capy_type4_function_new(const double *domain,
                                                   int32_t domain_size,
-                                                  double *range,
+                                                  const double *range,
                                                   int32_t range_size,
                                                   const char *code,
                                                   int32_t code_size,
@@ -2406,7 +2406,7 @@ CAPYPDF_PUBLIC CapyPDF_EC capy_shading_destroy(CapyPDF_Shading *shade) CAPYPDF_N
 }
 
 CAPYPDF_PUBLIC CapyPDF_EC capy_type3_shading_new(CapyPDF_Device_Colorspace cs,
-                                                 double *coords,
+                                                 const double *coords,
                                                  CapyPDF_FunctionId func,
                                                  CapyPDF_Shading **out_ptr) CAPYPDF_NOEXCEPT {
     API_BOUNDARY_START;
@@ -2890,9 +2890,9 @@ CAPYPDF_PUBLIC CapyPDF_EC capy_destination_set_page_fit(
 
 CAPYPDF_PUBLIC CapyPDF_EC capy_destination_set_page_xyz(CapyPDF_Destination *dest,
                                                         int32_t physical_page_number,
-                                                        double *x,
-                                                        double *y,
-                                                        double *z) CAPYPDF_NOEXCEPT {
+                                                        const double *x,
+                                                        const double *y,
+                                                        const double *z) CAPYPDF_NOEXCEPT {
     API_BOUNDARY_START;
     auto *d = static_cast<Destination *>(dest);
     if(physical_page_number < 0) {

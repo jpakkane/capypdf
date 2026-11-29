@@ -352,7 +352,7 @@ public:
         CAPY_CPP_CHECK(capy_color_set_cmyk(*this, c, m, y, k));
     }
     void set_gray(double g) { CAPY_CPP_CHECK(capy_color_set_gray(*this, g)); }
-    void set_icc(CapyPDF_IccColorSpaceId icc_id, double *values, int32_t num_values) {
+    void set_icc(CapyPDF_IccColorSpaceId icc_id, const double *values, int32_t num_values) {
         CAPY_CPP_CHECK(capy_color_set_icc(*this, icc_id, values, num_values));
     }
     void set_pattern(CapyPDF_PatternId pattern_id) {
@@ -493,7 +493,7 @@ class Type2Function : public CapyC<CapyPDF_Function> {
 public:
     friend class Generator;
 
-    Type2Function(double *domain, int32_t num_domain, Color &c1, Color &c2, double n = 1.0) {
+    Type2Function(const double *domain, int32_t num_domain, Color &c1, Color &c2, double n = 1.0) {
         CapyPDF_Function *fn;
         CAPY_CPP_CHECK(capy_type2_function_new(domain, num_domain, c1, c2, n, &fn))
         _d.reset(fn);
@@ -504,13 +504,13 @@ class Type3Function : public CapyC<CapyPDF_Function> {
 public:
     friend class Generator;
 
-    Type3Function(double *domain,
+    Type3Function(const double *domain,
                   int32_t num_domain,
                   CapyPDF_FunctionId *functions,
                   int32_t num_functions,
-                  double *bounds,
+                  const double *bounds,
                   int32_t num_bounds,
-                  double *encode,
+                  const double *encode,
                   int32_t num_encode) {
         CapyPDF_Function *fn;
         CAPY_CPP_CHECK(capy_type3_function_new(domain,
@@ -542,8 +542,11 @@ public:
         _d.reset(fn);
     }
     template<ByteSequence T>
-    Type4Function(
-        double *domain, int32_t num_domain, double *range, int32_t range_size, const T &code) {
+    Type4Function(const double *domain,
+                  int32_t num_domain,
+                  const double *range,
+                  int32_t range_size,
+                  const T &code) {
         CapyPDF_Function *fn;
         CAPY_CPP_CHECK(capy_type4_function_new(
             domain, num_domain, range, range_size, code.data(), code.size(), &fn));
@@ -579,7 +582,7 @@ public:
     friend class Generator;
 
     Type3Shading(CapyPDF_Device_Colorspace cs,
-                 double *coords,
+                 const double *coords,
                  uint32_t num_coords,
                  CapyPDF_FunctionId func) {
         if(num_coords != 6) {
